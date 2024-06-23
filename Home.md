@@ -6,12 +6,12 @@ This project is primarily educational. While this is probably not the most optim
 
 One of my primary complications right now is managing blits to the screen. When I created the camera model and introduced the concept of world coordinates, managing dirty rects became much more difficult. I'm concerned that as the number of processors grows, there will be more and more places where the `dirty_rects` list will be modified. Additionally, there will be more than one instance where a Renderable could be added to `dirty_rects`. for performance reasons, I would like to minimize or eliminate duplication of dirty rects. As a specific example, when the camera moves, every rect on screen needs to bee added to `dirty_rects` immediately unless they are locked to the camera or are otherwise static (e.g. UI elements). Furthermore, I think this may require prioritizing at least one Processor to make sure dirty rects are collected before any more processing is done.
 
-Events which may invalidate drawn rects:
+**Events which may invalidate drawn rects:**
 - Camera movement
 - Camera zoom
 - Renderable movement
 
-Possible approaches:
+**Possible approaches:**
 - Individual processors add Renderable rects to `dirty_rects` (not preferred)
 - Processors flag Renderables as invalid and `RenderProcessor` handles updates
   - Would require tracking the original position somewhere
