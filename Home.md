@@ -15,4 +15,4 @@ One of my primary complications right now is managing blits to the screen. When 
 - Individual processors add Renderable rects to `dirty_rects` (not preferred)
 - Processors flag Renderables as invalid and `RenderProcessor` handles updates
   - Would require tracking the original position somewhere
-  - Create an "Renderable.invalidate()" method
+  - Create an `Renderable.invalidate()` method
